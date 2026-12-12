@@ -1,0 +1,46 @@
+{% extends 'core/base.html' %}
+{% block title %}Positions - SMS{% endblock %}
+{% block page_title %}Positions{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Add Position</h6>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-2">
+                    <label class="form-label small">{{ field.label }}</label>
+                    {{ field }}
+                </div>
+                {% endfor %}
+                <button class="btn btn-sm text-white w-100" style="background-color:#2f5f4f;">Save</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">All Positions</h6>
+            <table class="table table-sm align-middle">
+                <thead><tr><th>Name</th><th>Salary Range</th><th>Description</th><th></th></tr></thead>
+                <tbody>
+                {% for p in objects %}
+                    <tr>
+                        <td>{{ p.position_name }}</td>
+                        <td>{{ p.salary_range }}</td>
+                        <td>{{ p.description }}</td>
+                        <td class="text-end">
+                            <a href="{% url 'core:position_edit' p.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                            <a href="{% url 'core:position_delete' p.pk %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this position?');"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="4" class="text-muted">No positions yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+:root {
+    --sms-primary: #2f5f4f;
+    --sms-primary-dark: #234639;
+    --sms-accent: #d9a441;
+    --sms-bg: #f5f6f4;
+}
+
+body {
+    background-color: var(--sms-bg);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.sms-sidebar {
+    background: linear-gradient(180deg, var(--sms-primary-dark), var(--sms-primary));
+    min-height: 100vh;
+    color: #f1f1ee;
+}
+
+.sms-sidebar .brand {
+    font-weight: 700;
+    letter-spacing: .03em;
+    padding: 1.25rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.sms-sidebar a.nav-link {
+    color: #e7e9e4;
+    border-radius: .4rem;
+    margin: .15rem .6rem;
+    padding: .55rem .8rem;
+}
+
+.sms-sidebar a.nav-link:hover,
+.sms-sidebar a.nav-link.active {
+    background: rgba(255,255,255,.12);
+    color: #fff;
+}
+
+.sms-topbar {
+    background: #fff;
+    border-bottom: 1px solid #e5e5e0;
+}
+
+.card-stat {
+    border: none;
+    border-radius: .75rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+
+.card-stat .stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: .6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.table thead {
+    background: #eef1ec;
+}
+
+.badge-status-pending { background: #d9a441; }
+.badge-status-approved { background: #2f5f4f; }
+.badge-status-rejected { background: #b3441e; }
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--sms-primary-dark), var(--sms-primary));
+}
+
+.auth-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}

@@ -1,0 +1,56 @@
+{% extends 'core/base.html' %}
+{% block title %}Leave Requests - SMS{% endblock %}
+{% block page_title %}Leave Requests{% endblock %}
+{% block content %}
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Submit Leave Request</h6>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-2">
+                    <label class="form-label small">{{ field.label }}</label>
+                    {{ field }}
+                </div>
+                {% endfor %}
+                <button class="btn btn-sm text-white w-100" style="background-color:#2f5f4f;">Submit</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">All Leave Requests</h6>
+            <table class="table table-sm align-middle">
+                <thead><tr><th>Staff</th><th>Type</th><th>From</th><th>To</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                {% for l in objects %}
+                    <tr>
+                        <td>{{ l.staff }}</td>
+                        <td>{{ l.leave_type }}</td>
+                        <td>{{ l.start_date }}</td>
+                        <td>{{ l.end_date }}</td>
+                        <td><span class="badge badge-status-{{ l.status|lower }} text-white">{{ l.status }}</span></td>
+                        <td class="text-end">
+                            {% if request.user.utype == 'admin' %}
+                            <form method="post" action="{% url 'core:leave_update_status' l.pk %}" class="d-inline">
+                                {% csrf_token %}
+                                <select name="status" class="form-select form-select-sm d-inline-block w-auto" onchange="this.form.submit()">
+                                    <option value="Pending" {% if l.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                    <option value="Approved" {% if l.status == 'Approved' %}selected{% endif %}>Approved</option>
+                                    <option value="Rejected" {% if l.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                                </select>
+                            </form>
+                            {% endif %}
+                            <a href="{% url 'core:leave_delete' l.pk %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this request?');"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6" class="text-muted">No leave requests yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

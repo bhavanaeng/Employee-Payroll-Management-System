@@ -1,0 +1,85 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard - SMS{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card card-stat p-3 d-flex flex-row align-items-center gap-3">
+            <div class="stat-icon" style="background:#2f5f4f;"><i class="bi bi-people"></i></div>
+            <div>
+                <div class="text-muted small">Active Staff</div>
+                <div class="fs-4 fw-bold">{{ total_staff }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-stat p-3 d-flex flex-row align-items-center gap-3">
+            <div class="stat-icon" style="background:#d9a441;"><i class="bi bi-diagram-3"></i></div>
+            <div>
+                <div class="text-muted small">Departments</div>
+                <div class="fs-4 fw-bold">{{ total_departments }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-stat p-3 d-flex flex-row align-items-center gap-3">
+            <div class="stat-icon" style="background:#b3441e;"><i class="bi bi-hourglass-split"></i></div>
+            <div>
+                <div class="text-muted small">Pending Leaves</div>
+                <div class="fs-4 fw-bold">{{ pending_leaves }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-stat p-3 d-flex flex-row align-items-center gap-3">
+            <div class="stat-icon" style="background:#3c6e9c;"><i class="bi bi-cash-stack"></i></div>
+            <div>
+                <div class="text-muted small">This Month's Payroll</div>
+                <div class="fs-5 fw-bold">₹{{ monthly_payroll }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Recent Leave Requests</h6>
+            <table class="table table-sm">
+                <thead><tr><th>Staff</th><th>Type</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for l in recent_leaves %}
+                    <tr>
+                        <td>{{ l.staff }}</td>
+                        <td>{{ l.leave_type }}</td>
+                        <td><span class="badge badge-status-{{ l.status|lower }} text-white">{{ l.status }}</span></td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="3" class="text-muted">No leave requests yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Recent Payroll Entries</h6>
+            <table class="table table-sm">
+                <thead><tr><th>Staff</th><th>Month</th><th>Net Salary</th></tr></thead>
+                <tbody>
+                {% for p in recent_payroll %}
+                    <tr>
+                        <td>{{ p.staff }}</td>
+                        <td>{{ p.month }}</td>
+                        <td>₹{{ p.net_salary }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="3" class="text-muted">No payroll entries yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

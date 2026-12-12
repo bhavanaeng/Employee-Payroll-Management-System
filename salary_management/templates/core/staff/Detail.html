@@ -1,0 +1,77 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ object.full_name }} - SMS{% endblock %}
+{% block page_title %}Staff Profile{% endblock %}
+{% block content %}
+<div class="card card-stat p-4 mb-3">
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">{{ object.full_name }}</h5>
+            <div class="text-muted small">{{ object.staff_id }} &middot; {{ object.email }}</div>
+            <div class="mt-2">
+                <span class="badge bg-secondary">{{ object.department|default:'No Department' }}</span>
+                <span class="badge bg-secondary">{{ object.position|default:'No Position' }}</span>
+            </div>
+        </div>
+        <div class="text-end">
+            <div class="text-muted small">Salary</div>
+            <div class="fs-5 fw-bold">₹{{ object.salary }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card card-stat p-3">
+            <h6>Recent Attendance</h6>
+            <table class="table table-sm">
+                <thead><tr><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for a in attendance %}
+                    <tr><td>{{ a.date }}</td><td>{{ a.status }}</td></tr>
+                {% empty %}<tr><td colspan="2" class="text-muted">No records.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-stat p-3">
+            <h6>Recent Payroll</h6>
+            <table class="table table-sm">
+                <thead><tr><th>Month</th><th>Net Salary</th></tr></thead>
+                <tbody>
+                {% for p in payroll %}
+                    <tr><td>{{ p.month }}</td><td>₹{{ p.net_salary }}</td></tr>
+                {% empty %}<tr><td colspan="2" class="text-muted">No records.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-stat p-3">
+            <h6>Leave Requests</h6>
+            <table class="table table-sm">
+                <thead><tr><th>Type</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for l in leaves %}
+                    <tr><td>{{ l.leave_type }}</td><td>{{ l.status }}</td></tr>
+                {% empty %}<tr><td colspan="2" class="text-muted">No records.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-stat p-3">
+            <h6>Performance Reviews</h6>
+            <table class="table table-sm">
+                <thead><tr><th>Date</th><th>Rating</th></tr></thead>
+                <tbody>
+                {% for r in reviews %}
+                    <tr><td>{{ r.review_date }}</td><td>{{ r.rating }}/5</td></tr>
+                {% empty %}<tr><td colspan="2" class="text-muted">No records.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<a href="{% url 'core:staff_list' %}" class="btn btn-outline-secondary mt-3">Back to Staff List</a>
+{% endblock %}

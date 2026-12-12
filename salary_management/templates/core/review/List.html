@@ -1,0 +1,45 @@
+{% extends 'core/base.html' %}
+{% block title %}Performance Reviews - SMS{% endblock %}
+{% block page_title %}Performance Reviews{% endblock %}
+{% block content %}
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Add Review</h6>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-2">
+                    <label class="form-label small">{{ field.label }}</label>
+                    {{ field }}
+                </div>
+                {% endfor %}
+                <button class="btn btn-sm text-white w-100" style="background-color:#2f5f4f;">Save</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Reviews</h6>
+            <table class="table table-sm align-middle">
+                <thead><tr><th>Staff</th><th>Date</th><th>Rating</th><th>Comments</th><th></th></tr></thead>
+                <tbody>
+                {% for r in objects %}
+                    <tr>
+                        <td>{{ r.staff }}</td>
+                        <td>{{ r.review_date }}</td>
+                        <td>{{ r.rating }}/5</td>
+                        <td>{{ r.comments }}</td>
+                        <td class="text-end">
+                            <a href="{% url 'core:review_delete' r.pk %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this review?');"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5" class="text-muted">No reviews yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

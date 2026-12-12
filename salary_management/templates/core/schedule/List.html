@@ -1,0 +1,45 @@
+{% extends 'core/base.html' %}
+{% block title %}Work Schedule - SMS{% endblock %}
+{% block page_title %}Work Schedule{% endblock %}
+{% block content %}
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Add Schedule Entry</h6>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-2">
+                    <label class="form-label small">{{ field.label }}</label>
+                    {{ field }}
+                </div>
+                {% endfor %}
+                <button class="btn btn-sm text-white w-100" style="background-color:#2f5f4f;">Save</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Schedules</h6>
+            <table class="table table-sm align-middle">
+                <thead><tr><th>Staff</th><th>Date</th><th>Shift</th><th>Notes</th><th></th></tr></thead>
+                <tbody>
+                {% for s in objects %}
+                    <tr>
+                        <td>{{ s.staff }}</td>
+                        <td>{{ s.work_date }}</td>
+                        <td>{{ s.shift }}</td>
+                        <td>{{ s.notes }}</td>
+                        <td class="text-end">
+                            <a href="{% url 'core:schedule_delete' s.pk %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this entry?');"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5" class="text-muted">No schedule entries yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'core/base.html' %}
+{% block title %}Payroll - SMS{% endblock %}
+{% block page_title %}Payroll{% endblock %}
+{% block content %}
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">New Payroll Entry</h6>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-2">
+                    <label class="form-label small">{{ field.label }}</label>
+                    {{ field }}
+                </div>
+                {% endfor %}
+                <button class="btn btn-sm text-white w-100" style="background-color:#2f5f4f;">Save</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Payroll Records</h6>
+            <table class="table table-sm align-middle">
+                <thead><tr><th>Staff</th><th>Month</th><th>Basic</th><th>Deductions</th><th>Bonus</th><th>Net</th><th></th></tr></thead>
+                <tbody>
+                {% for p in objects %}
+                    <tr>
+                        <td>{{ p.staff }}</td>
+                        <td>{{ p.month }}</td>
+                        <td>₹{{ p.basic_salary }}</td>
+                        <td>₹{{ p.deductions }}</td>
+                        <td>₹{{ p.bonus }}</td>
+                        <td class="fw-bold">₹{{ p.net_salary }}</td>
+                        <td class="text-end">
+                            <a href="{% url 'core:payroll_delete' p.pk %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this entry?');"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="7" class="text-muted">No payroll records yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

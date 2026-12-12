@@ -1,0 +1,46 @@
+{% extends 'core/base.html' %}
+{% block title %}Attendance - SMS{% endblock %}
+{% block page_title %}Attendance{% endblock %}
+{% block content %}
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Record Attendance</h6>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-2">
+                    <label class="form-label small">{{ field.label }}</label>
+                    {{ field }}
+                </div>
+                {% endfor %}
+                <button class="btn btn-sm text-white w-100" style="background-color:#2f5f4f;">Save</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Attendance Records</h6>
+            <table class="table table-sm align-middle">
+                <thead><tr><th>Staff</th><th>Date</th><th>Check In</th><th>Check Out</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                {% for a in objects %}
+                    <tr>
+                        <td>{{ a.staff }}</td>
+                        <td>{{ a.date }}</td>
+                        <td>{{ a.checkin|default:'-' }}</td>
+                        <td>{{ a.checkout|default:'-' }}</td>
+                        <td>{{ a.status }}</td>
+                        <td class="text-end">
+                            <a href="{% url 'core:attendance_delete' a.pk %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this record?');"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6" class="text-muted">No attendance records yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
